@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://cg34m7m0bu824"]
+[gd_scene load_steps=4 format=3 uid="uid://cg34m7m0bu824"]
 
 [ext_resource type="PackedScene" uid="uid://c5dg3cm0eww5x" path="res://wall.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://3g3qbscj6cdv" path="res://health_label.tscn" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://bwucuarm3fgot" path="res://fighter.tscn" id="3_h2yge"]
 
 [node name="Main" type="Node"]
@@ -23,9 +24,25 @@ position = Vector2(568, 648)
 rotation = 1.57079
 scale = Vector2(1, 9.78)
 
-[node name="fighter" parent="." instance=ExtResource("3_h2yge")]
+[node name="fighter2" parent="." instance=ExtResource("3_h2yge")]
 position = Vector2(184, 328)
 
-[node name="fighter3" parent="." instance=ExtResource("3_h2yge")]
+[node name="fighter1" parent="." instance=ExtResource("3_h2yge")]
 position = Vector2(600, 336)
 rotation_speed = 3.0
+
+[node name="HealthLabel1" parent="." node_paths=PackedStringArray("fighter") instance=ExtResource("3_1bvp3")]
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 72.0
+offset_bottom = 55.0
+fighter = NodePath("../fighter1")
+fighter_name = "Fighter 1"
+
+[node name="HealthLabel2" parent="." node_paths=PackedStringArray("fighter") instance=ExtResource("3_1bvp3")]
+offset_left = 952.0
+offset_top = 32.0
+offset_right = 992.0
+offset_bottom = 55.0
+fighter = NodePath("../fighter2")
+fighter_name = "Fighter 2"
