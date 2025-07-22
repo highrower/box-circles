@@ -26,6 +26,7 @@ scale = Vector2(1, 9.78)
 
 [node name="fighter2" parent="." instance=ExtResource("3_h2yge")]
 position = Vector2(184, 328)
+initial_velocity = Vector2(200, 200)
 
 [node name="fighter1" parent="." instance=ExtResource("3_h2yge")]
 position = Vector2(600, 336)

@@ -44,5 +44,6 @@ func _on_sword_area_entered(_area: Area2D) -> void:
 	rotation_speed *= -1
 
 func _on_sword_body_entered(body: Node2D) -> void:
+	#FIXME This damages self
 	if body.is_in_group("fighters") and body != self:
 		take_damage(damage_taken)
