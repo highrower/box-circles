@@ -20,12 +20,14 @@ func _ready():
 func _physics_process(delta):
 	current_speed = lerp(current_speed, base_speed, delta)
 	velocity = velocity.normalized() * current_speed
-	
+		
 	var collision = move_and_collide(velocity * delta)
 	if collision:
 		if collision.get_collider().is_in_group("fighters"):
 			current_speed += 200
+		var reflect = collision.get_remainder().bounce(collision.get_normal())
 		velocity = velocity.bounce(collision.get_normal())
+		move_and_collide(reflect)
 
 	sword_pivot.rotate(rotation_speed * delta)
 
