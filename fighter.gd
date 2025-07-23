@@ -2,9 +2,9 @@ extends CharacterBody2D
 
 signal health_changed(old_value: int, new_value: int)
 
-@export var base_speed = 250.0
+@export var base_speed = 500.0
 @export var initial_velocity := Vector2(-200, -200)
-@export var rotation_speed = 2.0
+@export var rotation_speed = 5.0
 @export var damage_dealt = 10
 
 
