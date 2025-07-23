@@ -15,6 +15,11 @@ run/main_scene="uid://cg34m7m0bu824"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg")
@@ -22,3 +27,4 @@ enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg")
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0.810264, 0.808402, 0.711733, 1)

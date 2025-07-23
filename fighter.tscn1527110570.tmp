@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://bwucuarm3fgot"]
+
+[ext_resource type="Script" uid="uid://g15n2tmkrynj" path="res://fighter.gd" id="1_qq641"]
+[ext_resource type="Texture2D" uid="uid://dc408fiixf3yh" path="res://Art/sword.png" id="3_l3gly"]
+[ext_resource type="PackedScene" uid="uid://dssd6pmydriiv" path="res://circle_draw.tscn" id="3_qq641"]
+[ext_resource type="PackedScene" uid="uid://3g3qbscj6cdv" path="res://health_label.tscn" id="4_l3gly"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3ypa3"]
+radius = 64.0
+
+[sub_resource type="GDScript" id="GDScript_qq641"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qq641"]
+size = Vector2(16, 66)
+
+[node name="fighter" type="CharacterBody2D" groups=["fighters"]]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_qq641")
+metadata/_edit_group_ = true
+
+[node name="BallShape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_3ypa3")
+
+[node name="SwordPivot" type="Node2D" parent="."]
+
+[node name="Sword" type="Area2D" parent="SwordPivot"]
+collision_layer = 2
+collision_mask = 2
+script = SubResource("GDScript_qq641")
+
+[node name="Sprite2D" type="Sprite2D" parent="SwordPivot/Sword"]
+position = Vector2(0, -120)
+texture = ExtResource("3_l3gly")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SwordPivot/Sword"]
+position = Vector2(0, -135)
+shape = SubResource("RectangleShape2D_qq641")
+
+[node name="SpeedResetTimer" type="Timer" parent="."]
+
+[node name="CircleDraw" parent="." instance=ExtResource("3_qq641")]
+
+[node name="HealthLabel" parent="." instance=ExtResource("4_l3gly")]
+
+[connection signal="area_entered" from="SwordPivot/Sword" to="." method="_on_sword_area_entered"]
+[connection signal="body_entered" from="SwordPivot/Sword" to="." method="_on_sword_body_entered"]
+[connection signal="timeout" from="SpeedResetTimer" to="." method="_on_speed_reset_timer_timeout"]

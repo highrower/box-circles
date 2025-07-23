@@ -5,7 +5,7 @@ signal health_changed(old_value: int, new_value: int)
 @export var base_speed = 250.0
 @export var initial_velocity := Vector2(-200, -200)
 @export var rotation_speed = 2.0
-@export var damage_taken = 10
+@export var damage_dealt = 10
 
 
 var current_speed = base_speed
@@ -46,6 +46,5 @@ func _on_sword_area_entered(_area: Area2D) -> void:
 	rotation_speed *= -1
 
 func _on_sword_body_entered(body: Node2D) -> void:
-	#FIXME This damages self
 	if body.is_in_group("fighters") and body != self:
-		take_damage(damage_taken)
+			body.take_damage(damage_dealt)
