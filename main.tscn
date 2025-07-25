@@ -29,11 +29,12 @@ rotation = 1.5708
 position = Vector2(1045, 731)
 rotation = 1.5708
 
-[node name="fighter2" parent="." instance=ExtResource("3_h2yge")]
-position = Vector2(392, 376)
-initial_velocity = Vector2(300, 100)
-
 [node name="fighter1" parent="." instance=ExtResource("3_h2yge")]
-position = Vector2(600, 336)
+position = Vector2(540, 544)
 initial_velocity = Vector2(-300, 900)
 rotation_speed = 3.0
+color = Color(1, 0, 1, 1)
+
+[node name="fighter" parent="." instance=ExtResource("3_h2yge")]
+position = Vector2(268, 594)
+color = Color(0, 1, 0, 1)
