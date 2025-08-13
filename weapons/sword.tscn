@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://brtrbxadbwx0x"]
+
+[ext_resource type="PackedScene" uid="uid://bt86336uw2e4g" path="res://weapons/weapon.tscn" id="1_iuva7"]
+[ext_resource type="Script" uid="uid://iu4jvoi81fxo" path="res://weapons/sword.gd" id="2_oivwf"]
+
+[node name="weapon" instance=ExtResource("1_iuva7")]
+script = ExtResource("2_oivwf")
+damage = 1.0

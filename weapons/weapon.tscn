@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://bt86336uw2e4g"]
+
+[ext_resource type="Script" uid="uid://cvgwgwoibgmyq" path="res://weapons/weapon.gd" id="1_swcir"]
+[ext_resource type="Texture2D" uid="uid://dc408fiixf3yh" path="res://Art/sword.png" id="2_pxh0k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jfcw2"]
+size = Vector2(16, 66)
+
+[node name="weapon" type="Node2D"]
+script = ExtResource("1_swcir")
+
+[node name="hitbox" type="Area2D" parent="." groups=["weapons"]]
+collision_layer = 2
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="hitbox"]
+position = Vector2(0, -120)
+texture = ExtResource("2_pxh0k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox"]
+position = Vector2(0, -135)
+shape = SubResource("RectangleShape2D_jfcw2")
+
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
