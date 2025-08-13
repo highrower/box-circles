@@ -15,7 +15,7 @@ func get_scaled_power() -> float:
 	return 0
 
 func scale_power() -> void:
-	pass
+	emit_signal("stat_changed")
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("weapons"):

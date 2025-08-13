@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FighterAttributes" load_steps=3 format=3 uid="uid://b2d8yv4iunqli"]
+
+[ext_resource type="Script" uid="uid://dnu5cf8osm75n" path="res://Resources/fighter_attributes.gd" id="1_ldi6s"]
+[ext_resource type="PackedScene" uid="uid://brtrbxadbwx0x" path="res://weapons/sword.tscn" id="2_soah0"]
+
+[resource]
+script = ExtResource("1_ldi6s")
+weapon_scene = ExtResource("2_soah0")
+base_speed = 1000.0
+initial_velocity = Vector2(-200, -200)
+rotation_speed = 5.0
+color = Color(1, 0, 0, 1)
+metadata/_custom_type_script = "uid://dnu5cf8osm75n"

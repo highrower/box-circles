@@ -2,25 +2,25 @@ extends CharacterBody2D
 
 signal health_changed(old_value: int, new_value: int)
 
-@export var base_speed = 1000.0
-@export var initial_velocity := Vector2(-200, -200)
-@export var rotation_speed = 5.0
-@export var color = Color(1, 0, 0)
-
-var current_speed = base_speed
+@export var attributes: FighterAttributes 
+var current_speed
 var weapon
-var health = 20
+var health
 var circle_draw
 
 func _ready():
-	current_speed = base_speed
-	velocity = initial_velocity.normalized() * current_speed
-	weapon = $weapon
+	weapon = attributes.weapon_scene.instantiate()
+	weapon.hit_enemy.connect(_on_weapon_hit_enemy)
+	weapon.hit_weapon.connect(_on_weapon_hit_weapon)
+	add_child(weapon)
+	current_speed = attributes.base_speed
+	health = attributes.max_health
+	velocity = attributes.initial_velocity.normalized() * current_speed
 	circle_draw = $CircleDraw
-	circle_draw.fill_color = color
+	circle_draw.fill_color = attributes.color
 	
 func _physics_process(delta):
-	current_speed = lerp(current_speed, base_speed, delta)
+	current_speed = lerp(current_speed, attributes.base_speed, delta)
 	velocity = velocity.normalized() * current_speed
 	
 	var collision = move_and_collide(velocity * delta)
@@ -31,7 +31,7 @@ func _physics_process(delta):
 		velocity = velocity.bounce(collision.get_normal())
 		move_and_collide(reflect)
 
-	weapon.rotate(rotation_speed * delta)
+	weapon.rotate(attributes.rotation_speed * delta)
 
 func freeze(time_scale=0.05, duration=1.0):
 	Engine.time_scale = time_scale
@@ -55,5 +55,5 @@ func _on_weapon_hit_enemy(enemy: Node) -> void:
 		weapon.scale_power()
 		freeze()
 
-func _on_weapon_hit_weapon(weapon: Area2D) -> void:
-	rotation_speed *= -1
+func _on_weapon_hit_weapon() -> void:
+	attributes.rotation_speed *= -1

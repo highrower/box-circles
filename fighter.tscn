@@ -1,8 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://bwucuarm3fgot"]
+[gd_scene load_steps=5 format=3 uid="uid://bwucuarm3fgot"]
 
 [ext_resource type="Script" uid="uid://g15n2tmkrynj" path="res://fighter.gd" id="1_qq641"]
 [ext_resource type="PackedScene" uid="uid://dssd6pmydriiv" path="res://circle_draw.tscn" id="3_qq641"]
-[ext_resource type="PackedScene" uid="uid://brtrbxadbwx0x" path="res://weapons/sword.tscn" id="4_3ypa3"]
 [ext_resource type="Script" uid="uid://cfpo67wl4cux2" path="res://health_label.gd" id="4_l3gly"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3ypa3"]
@@ -42,9 +41,4 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("4_l3gly")
 
-[node name="weapon" parent="." instance=ExtResource("4_3ypa3")]
-damage = 1.0
-
 [connection signal="timeout" from="SpeedResetTimer" to="." method="_on_speed_reset_timer_timeout"]
-[connection signal="hit_enemy" from="weapon" to="." method="_on_weapon_hit_enemy"]
-[connection signal="hit_weapon" from="weapon" to="." method="_on_weapon_hit_weapon"]
