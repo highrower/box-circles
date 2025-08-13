@@ -3,10 +3,21 @@ class_name Weapon
 
 @export var weapon_name: String
 @export var power_name: String
+@export var base_rotation_speed: float = 10.0
 
 signal hit_enemy(enemy: Node)
-signal hit_weapon(weapon: Area2D)
 signal stat_changed()
+
+var current_rotation_speed: float
+
+func _ready():
+	current_rotation_speed = base_rotation_speed
+	if randf() > .5:
+		current_rotation_speed *= -1
+	rotation = randf() * TAU
+
+func _physics_process(delta):
+	rotate(current_rotation_speed * delta)
 
 func get_display_value() -> String:
 	return power_name + ": " + str(get_scaled_power())
@@ -16,10 +27,13 @@ func get_scaled_power() -> float:
 
 func scale_power() -> void:
 	emit_signal("stat_changed")
+	
+func reverse_rotation():
+	current_rotation_speed *= -1
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("weapons"):
-		emit_signal("hit_weapon", area)
+		reverse_rotation()
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("fighters"):

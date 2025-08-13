@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jfcw2"]
 size = Vector2(16, 66)
 
-[node name="weapon" type="Node2D"]
+[node name="weapon" type="Node2D" groups=["weapons"]]
 script = ExtResource("1_swcir")
 
 [node name="hitbox" type="Area2D" parent="." groups=["weapons"]]

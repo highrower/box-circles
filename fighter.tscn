@@ -17,8 +17,6 @@ metadata/_edit_group_ = true
 [node name="BallShape" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_3ypa3")
 
-[node name="SpeedResetTimer" type="Timer" parent="."]
-
 [node name="CircleDraw" parent="." instance=ExtResource("3_qq641")]
 
 [node name="HealthLabel" type="Label" parent="."]
@@ -40,5 +38,3 @@ theme_override_font_sizes/font_size = 60
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("4_l3gly")
-
-[connection signal="timeout" from="SpeedResetTimer" to="." method="_on_speed_reset_timer_timeout"]
