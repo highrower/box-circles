@@ -8,19 +8,18 @@ class_name Weapon
 signal hit_enemy(enemy: Node)
 signal stat_changed()
 
-var current_rotation_speed: float
+@onready var current_rotation_speed: float = base_rotation_speed
 
-func _ready():
-	current_rotation_speed = base_rotation_speed
+func _ready() -> void:
 	if randf() > .5:
 		current_rotation_speed *= -1
 	rotation = randf() * TAU
 
-func _physics_process(delta):
+func _physics_process(delta: float) -> void:
 	rotate(current_rotation_speed * delta)
 
 func get_display_value() -> String:
-	return power_name + ": " + str(get_scaled_power())
+	return power_name + ": " + str(int(get_scaled_power()))
 
 func get_scaled_power() -> float:
 	return 0
@@ -28,7 +27,7 @@ func get_scaled_power() -> float:
 func scale_power() -> void:
 	emit_signal("stat_changed")
 	
-func reverse_rotation():
+func reverse_rotation() -> void:
 	current_rotation_speed *= -1
 
 func _on_hitbox_area_entered(area: Area2D) -> void:

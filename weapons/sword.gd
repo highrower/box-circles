@@ -9,7 +9,7 @@ func _ready() -> void:
 	weapon_name = "Sword"
 	power_name = "Damage"
 
-func scale_power():
+func scale_power() -> void:
 	damage += 1
 	emit_signal("stat_changed")
 
