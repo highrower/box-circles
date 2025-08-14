@@ -11,7 +11,7 @@ script = ExtResource("2_oivwf")
 damage = 1.0
 
 [node name="Hitbox" parent="." index="0"]
-position = Vector2(0, -120)
+position = Vector2(0, -58)
 
 [node name="Sprite2D" parent="Hitbox" index="0"]
 texture = ExtResource("3_nisn2")

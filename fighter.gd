@@ -2,30 +2,36 @@ class_name Fighter extends CharacterBody2D
 
 signal health_changed(old_value: float, new_value: float)
 
-@export var attributes: FighterAttributes 
+@export var weapon_scene: PackedScene = preload("res://Weapons/sword.tscn")
+@export var base_speed := 1000.0
 
-var weapon: Weapon
+@export var max_health := 20.0
+
 var current_speed: float
 var health: float
+var weapon: Weapon
 
 @onready var circle_draw: Node2D = $CircleDraw
 
 func _ready() -> void:
-	weapon = attributes.weapon_scene.instantiate()
-	current_speed = attributes.base_speed
-	health = attributes.max_health
-	weapon.hit_enemy.connect(_on_weapon_hit_enemy)
-	add_child(weapon)
+	setup_weapon()
+	current_speed = base_speed
+	health = max_health
 	velocity = Vector2.from_angle(randf() * TAU) * current_speed
-	circle_draw.fill_color = attributes.color
 	
 func _physics_process(delta: float) -> void:
-	current_speed = lerp(current_speed, attributes.base_speed, delta)
+	current_speed = lerp(current_speed, base_speed, delta)
 	velocity = velocity.normalized() * current_speed
 	
 	var collision: KinematicCollision2D = move_and_collide(velocity * delta)
 	if collision:
 		handle_collision(collision)
+		
+func setup_weapon() -> void:
+	weapon = weapon_scene.instantiate()
+	weapon.hit_enemy.connect(_on_weapon_hit_enemy)
+	weapon.get_node("Hitbox").position.y -= $BallShape.shape.radius
+	add_child(weapon)
 
 func handle_collision(collision: KinematicCollision2D) -> void:
 	var collider: Object = collision.get_collider()
@@ -51,6 +57,9 @@ func take_damage(amount: float) -> void:
 
 	if health <= 0:
 		die()
+		
+func set_color(color: Color) -> void:
+	circle_draw.fill_color = color
 
 func _on_weapon_hit_enemy(enemy: Node) -> void:
 	if enemy != self:

@@ -1,9 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://cg34m7m0bu824"]
+[gd_scene load_steps=6 format=3 uid="uid://cg34m7m0bu824"]
 
 [ext_resource type="Script" uid="uid://2tg3f3xe4qws" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://c5dg3cm0eww5x" path="res://wall.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://bwucuarm3fgot" path="res://fighter.tscn" id="3_h2yge"]
-[ext_resource type="Resource" uid="uid://b2d8yv4iunqli" path="res://Resources/fighter_resource.tres" id="4_1bvp3"]
+[ext_resource type="FontFile" uid="uid://b4ed78o4uuwlo" path="res://Art/fonts/Metamorphous/Metamorphous-Regular.ttf" id="5_lquwl"]
+
+[sub_resource type="Theme" id="Theme_7mycd"]
+default_font = ExtResource("5_lquwl")
+default_font_size = 30
 
 [node name="Main" type="Node"]
 script = ExtResource("1_h2yge")
@@ -36,28 +40,30 @@ rotation = 1.5708
 
 [node name="FighterOne" parent="Fighters" instance=ExtResource("3_h2yge")]
 position = Vector2(268, 499)
-attributes = ExtResource("4_1bvp3")
 
 [node name="FighterTwo" parent="Fighters" instance=ExtResource("3_h2yge")]
 position = Vector2(540, 449)
-attributes = ExtResource("4_1bvp3")
+
+[node name="FighterThree" parent="Fighters" instance=ExtResource("3_h2yge")]
+position = Vector2(756, 793)
 
 [node name="UI" type="Control" parent="."]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_7mycd")
 
-[node name="WeaponLabelOne" type="Label" parent="UI"]
-layout_mode = 0
-offset_left = 94.0
-offset_top = 1278.0
-offset_right = 134.0
-offset_bottom = 1301.0
-
-[node name="WeaponLabelTwo" type="Label" parent="UI"]
-layout_mode = 0
-offset_left = 845.0
-offset_top = 1258.0
-offset_right = 885.0
-offset_bottom = 1281.0
+[node name="PowerScalings" type="HBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.631
+anchor_right = 1.0
+anchor_bottom = 0.67
+offset_top = -19.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
