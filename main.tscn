@@ -44,9 +44,8 @@ attributes = ExtResource("4_1bvp3")
 
 [node name="UI" type="Control" parent="."]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="WeaponLabelOne" type="Label" parent="UI"]
 layout_mode = 0
