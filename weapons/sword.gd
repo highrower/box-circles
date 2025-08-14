@@ -1,9 +1,7 @@
-extends Weapon
-class_name Sword
+class_name Sword extends Weapon
 
 @export var damage: float = 1
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super._ready()
 	weapon_name = "Sword"
@@ -11,7 +9,7 @@ func _ready() -> void:
 
 func scale_power() -> void:
 	damage += 1
-	emit_signal("stat_changed")
+	stat_changed.emit()
 
 func get_scaled_power() -> float:
 	return damage

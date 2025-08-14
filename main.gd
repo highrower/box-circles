@@ -7,8 +7,8 @@ func _ready() -> void:
 	var labels: Array[Node] = $UI.get_children()
 	
 	for i in range(min(fighters.size(), labels.size())):
-		var weapon := fighters[i].get_node("weapon") as Weapon
-		var label := labels[i] as Label
+		var weapon: Weapon = fighters[i].weapon 
+		var label: Label = labels[i] 
 		label.add_theme_color_override("font_color", fighters[i].attributes.color)
 		weapon_label_pairs.append({ "weapon": weapon, "label": label })
 		weapon.connect("stat_changed", Callable(self, "_on_weapon_stat_changed").bind(i))

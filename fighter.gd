@@ -1,16 +1,19 @@
-extends CharacterBody2D
-class_name Fighter
+class_name Fighter extends CharacterBody2D
 
 signal health_changed(old_value: float, new_value: float)
 
 @export var attributes: FighterAttributes 
 
-@onready var weapon: Weapon = attributes.weapon_scene.instantiate()
-@onready var current_speed: float = attributes.base_speed
-@onready var health: float = attributes.max_health
+var weapon: Weapon
+var current_speed: float
+var health: float
+
 @onready var circle_draw: Node2D = $CircleDraw
 
 func _ready() -> void:
+	weapon = attributes.weapon_scene.instantiate()
+	current_speed = attributes.base_speed
+	health = attributes.max_health
 	weapon.hit_enemy.connect(_on_weapon_hit_enemy)
 	add_child(weapon)
 	velocity = Vector2.from_angle(randf() * TAU) * current_speed
