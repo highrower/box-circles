@@ -1,0 +1,1 @@
+{"sound_url": "https://freesound.org/people/JoelAudio/sounds/77611/", "sound_name": ["sword_attack.wav", "sword_attack_no_chunky.wav"], "author_url": "https://freesound.org/people/JoelAudio/", "author_name": "JoelAudio", "license_url": "https://creativecommons.org/licenses/by/4.0/", "license_name": "Attribution 4.0"}

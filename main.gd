@@ -17,11 +17,11 @@ var fighter_colors: Array[Color] = [
 func _ready() -> void:
 	var fighters: Array[Node] = $Fighters.get_children()
 	var container: HBoxContainer = $UI/PowerScalings
-	var available_colors = fighter_colors.duplicate()
+	var available_colors: Array[Color] = fighter_colors.duplicate()
 	
 	for i in range(fighters.size()):
 		var weapon: Weapon = fighters[i].weapon 
-		var color = available_colors.pick_random()
+		var color: Color = available_colors.pick_random()
 		available_colors.erase(color)
 		fighters[i].set_color(color)
 		var label: Label = Label.new()

@@ -8,8 +8,8 @@ func _ready() -> void:
 	power_name = "Damage"
 
 func scale_power() -> void:
+	super.scale_power()
 	damage += 1
-	stat_changed.emit()
 
 func get_scaled_power() -> float:
 	return damage

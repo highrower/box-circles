@@ -1,6 +1,6 @@
 class_name Weapon extends Node2D
 
-signal hit_enemy(enemy: Node)
+signal hit_fighter(enemy: Node)
 signal stat_changed()
 
 @export var weapon_name: String
@@ -43,8 +43,9 @@ func reverse_rotation() -> void:
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("weapons"):
+		$ParrySound.play()
 		reverse_rotation()
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("fighters"):
-		hit_enemy.emit(body)
+		hit_fighter.emit(body)

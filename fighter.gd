@@ -29,7 +29,7 @@ func _physics_process(delta: float) -> void:
 		
 func setup_weapon() -> void:
 	weapon = weapon_scene.instantiate()
-	weapon.hit_enemy.connect(_on_weapon_hit_enemy)
+	weapon.hit_fighter.connect(_on_weapon_hit_fighter)
 	weapon.get_node("Hitbox").position.y -= $BallShape.shape.radius
 	add_child(weapon)
 
@@ -48,12 +48,20 @@ func freeze(time_scale := 0.05, duration := 1.0) -> void:
 	Engine.time_scale = 1.0
 
 func die() -> void:
+	visible = false
+	set_physics_process(false)
+	set_process(false)
+	set_collision_layer_value(2, false)
+	set_collision_mask_value(2, false)
+	set_collision_mask_value(1, false)
+	await $DamagedSound.finished
 	queue_free()
 
 func take_damage(amount: float) -> void:
 	var old_health: float = health
 	health -= amount
 	health_changed.emit(old_health, health)
+	$DamagedSound.play()
 
 	if health <= 0:
 		die()
@@ -61,8 +69,8 @@ func take_damage(amount: float) -> void:
 func set_color(color: Color) -> void:
 	circle_draw.fill_color = color
 
-func _on_weapon_hit_enemy(enemy: Node) -> void:
-	if enemy != self:
-		enemy.take_damage(weapon.get_scaled_power())
+func _on_weapon_hit_fighter(fighter: Node) -> void:
+	if fighter != self:
+		fighter.take_damage(weapon.get_scaled_power())
 		weapon.scale_power()
 		freeze()
