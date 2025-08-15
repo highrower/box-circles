@@ -23,29 +23,39 @@ func _ready() -> void:
 		current_rotation_speed *= -1
 	rotation = randf() * TAU
 
+
 func _physics_process(delta: float) -> void:
 	rotate(current_rotation_speed * delta)
+
 
 func setup_weapon() -> void:
 	pass
 	
+	
 func get_display_value() -> String:
 	return power_name + ": " + str(int(get_scaled_power()))
+
 
 func get_scaled_power() -> float:
 	return 0
 
+
 func scale_power() -> void:
 	stat_changed.emit()
 	
+	
 func reverse_rotation() -> void:
 	current_rotation_speed *= -1
+
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("weapons"):
 		$ParrySound.play()
 		reverse_rotation()
 
+
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("fighters"):
+		BleedManager.emit_bleed_particle(body, hitbox.global_position)
 		hit_fighter.emit(body)
+		

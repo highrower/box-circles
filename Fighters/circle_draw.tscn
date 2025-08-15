@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dssd6pmydriiv"]
+
+[ext_resource type="Script" uid="uid://drkc7mxmbhk6f" path="res://Fighters/circle_draw.gd" id="1_lhl1h"]
+
+[node name="CircleDraw" type="Node2D"]
+script = ExtResource("1_lhl1h")

@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=3 uid="uid://cg34m7m0bu824"]
 
 [ext_resource type="Script" uid="uid://2tg3f3xe4qws" path="res://main.gd" id="1_h2yge"]
-[ext_resource type="PackedScene" uid="uid://c5dg3cm0eww5x" path="res://wall.tscn" id="2_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://bwucuarm3fgot" path="res://fighter.tscn" id="3_h2yge"]
-[ext_resource type="FontFile" uid="uid://b4ed78o4uuwlo" path="res://Art/fonts/Metamorphous/Metamorphous-Regular.ttf" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://c5dg3cm0eww5x" path="res://Enviornment/wall.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bwucuarm3fgot" path="res://Fighters/fighter.tscn" id="3_h2yge"]
+[ext_resource type="FontFile" uid="uid://b4ed78o4uuwlo" path="res://Assets/Fonts/Metamorphous/Metamorphous-Regular.ttf" id="5_lquwl"]
 
 [sub_resource type="Theme" id="Theme_7mycd"]
 default_font = ExtResource("5_lquwl")

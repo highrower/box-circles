@@ -13,7 +13,11 @@ config_version=5
 config/name="box-circles"
 run/main_scene="uid://cg34m7m0bu824"
 config/features=PackedStringArray("4.4", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://Assets/Art/icon.svg"
+
+[autoload]
+
+BleedManager="*res://Enviornment/bleed_manager.gd"
 
 [debug]
 

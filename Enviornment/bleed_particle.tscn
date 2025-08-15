@@ -1,0 +1,42 @@
+[gd_scene load_steps=4 format=3 uid="uid://cv4jm38p3hale"]
+
+[sub_resource type="Curve" id="Curve_sa6sb"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.747681, 0.540179), 0.0, 0.0, 0, 0, Vector2(0.988868, 0.15625), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ebdrs"]
+curve = SubResource("Curve_sa6sb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fgmhm"]
+lifetime_randomness = 0.45
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(10.725, 16.525, 1)
+angle_min = 429.3
+angle_max = 429.3
+spread = 7.92
+initial_velocity_min = 181.97
+initial_velocity_max = 334.48
+gravity = Vector3(0, 0, 0)
+scale_min = 1.5
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_ebdrs")
+turbulence_enabled = true
+turbulence_noise_strength = 0.31
+turbulence_noise_scale = 0.759
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.022
+
+[node name="BleedParticle" type="Node2D"]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 178
+one_shot = true
+explosiveness = 0.85
+randomness = 1.0
+trail_enabled = true
+trail_lifetime = 0.02
+trail_sections = 2
+trail_section_subdivisions = 1
+process_material = SubResource("ParticleProcessMaterial_fgmhm")
