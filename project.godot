@@ -32,6 +32,10 @@ window/size/viewport_height=1920
 
 project/assembly_name="box-circles"
 
+[editor]
+
+naming/node_name_casing=2
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg")

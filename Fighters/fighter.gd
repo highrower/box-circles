@@ -72,8 +72,8 @@ func set_color(color: Color) -> void:
 func get_color() -> Color:
 	return circle_draw.fill_color
 
-func _on_weapon_hit_fighter(fighter: Node) -> void:
+func _on_weapon_hit_fighter(fighter: Node, damage: float) -> void:
 	if fighter != self:
-		fighter.take_damage(weapon.get_scaled_power())
+		fighter.take_damage(damage)
 		weapon.scale_power()
 		freeze()

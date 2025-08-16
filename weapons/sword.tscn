@@ -9,7 +9,6 @@
 
 [node name="Sword" instance=ExtResource("1_iuva7")]
 script = ExtResource("2_oivwf")
-damage = 1.0
 
 [node name="Hitbox" parent="." index="0"]
 position = Vector2(0, -58)

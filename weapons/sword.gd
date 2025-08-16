@@ -1,7 +1,5 @@
 class_name Sword extends Weapon
 
-@export var damage: float = 1
-
 func _ready() -> void:
 	super._ready()
 	weapon_name = "Sword"

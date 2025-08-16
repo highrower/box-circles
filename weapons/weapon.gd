@@ -1,11 +1,12 @@
 class_name Weapon extends Node2D
 
-signal hit_fighter(enemy: Node)
+signal hit_fighter(fighter: Node, damage: float)
 signal stat_changed()
 
 @export var weapon_name: String
 @export var power_name: String
-@export var base_rotation_speed: float = 10.0
+@export var base_rotation_speed: float = 5.0
+@export var damage: float = 1.0
 
 var current_rotation_speed: float
 
@@ -55,7 +56,8 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
-	if body.is_in_group("fighters"):
-		BleedManager.emit_bleed_particle(body, hitbox.global_position)
-		hit_fighter.emit(body)
+	if body.is_in_group("fighters") and not body.is_ancestor_of(self):
+		if damage > 0:
+			BleedManager.emit_bleed_particle(body, hitbox.global_position)
+			hit_fighter.emit(body, damage)
 		
