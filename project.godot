@@ -18,6 +18,7 @@ config/icon="res://Assets/Art/icon.svg"
 [autoload]
 
 BleedManager="*res://Enviornment/bleed_manager.gd"
+AudioManager="*res://Globals/audio_manager.gd"
 
 [debug]
 

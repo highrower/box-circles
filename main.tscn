@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://2tg3f3xe4qws" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://c5dg3cm0eww5x" path="res://Enviornment/wall.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://bwucuarm3fgot" path="res://Fighters/fighter.tscn" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://bglkf3afibcyd" path="res://Weapons/dagger.tscn" id="4_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bt86336uw2e4g" path="res://Weapons/weapon.tscn" id="4_7mycd"]
 [ext_resource type="PackedScene" uid="uid://c0xms6k8ki0hf" path="res://Weapons/bow.tscn" id="5_7mycd"]
 [ext_resource type="FontFile" uid="uid://b4ed78o4uuwlo" path="res://Assets/Fonts/Metamorphous/Metamorphous-Regular.ttf" id="5_lquwl"]
 
@@ -42,16 +42,17 @@ rotation = 1.5708
 
 [node name="FighterOne" parent="Fighters" instance=ExtResource("3_h2yge")]
 position = Vector2(268, 499)
+weapon_scene = ExtResource("4_7mycd")
 
 [node name="FighterTwo" parent="Fighters" instance=ExtResource("3_h2yge")]
 position = Vector2(540, 449)
-weapon_scene = ExtResource("4_lquwl")
+weapon_scene = ExtResource("4_7mycd")
 
 [node name="FighterThree" parent="Fighters" instance=ExtResource("3_h2yge")]
 position = Vector2(756, 793)
 weapon_scene = ExtResource("5_7mycd")
 
-[node name="UI" type="Control" parent="."]
+[node name="ui" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -60,12 +61,24 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_7mycd")
 
-[node name="PowerScalings" type="HBoxContainer" parent="UI"]
+[node name="power_scalings" type="HBoxContainer" parent="ui"]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.631
 anchor_right = 1.0
 anchor_bottom = 0.67
+offset_top = -19.0
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="fighter_infos" type="HBoxContainer" parent="ui"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.044
+anchor_right = 1.0
+anchor_bottom = 0.088
 offset_top = -19.0
 offset_bottom = 19.0
 grow_horizontal = 2
