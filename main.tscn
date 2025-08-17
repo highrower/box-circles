@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://2tg3f3xe4qws" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://c5dg3cm0eww5x" path="res://Enviornment/wall.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://bwucuarm3fgot" path="res://Fighters/fighter.tscn" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://bt86336uw2e4g" path="res://Weapons/weapon.tscn" id="4_7mycd"]
+[ext_resource type="PackedScene" uid="uid://bglkf3afibcyd" path="res://Weapons/dagger.tscn" id="4_7mycd"]
 [ext_resource type="PackedScene" uid="uid://c0xms6k8ki0hf" path="res://Weapons/bow.tscn" id="5_7mycd"]
 [ext_resource type="FontFile" uid="uid://b4ed78o4uuwlo" path="res://Assets/Fonts/Metamorphous/Metamorphous-Regular.ttf" id="5_lquwl"]
 
@@ -46,7 +46,6 @@ weapon_scene = ExtResource("4_7mycd")
 
 [node name="FighterTwo" parent="Fighters" instance=ExtResource("3_h2yge")]
 position = Vector2(540, 449)
-weapon_scene = ExtResource("4_7mycd")
 
 [node name="FighterThree" parent="Fighters" instance=ExtResource("3_h2yge")]
 position = Vector2(756, 793)
