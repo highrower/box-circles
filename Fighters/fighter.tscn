@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=4 uid="uid://bwucuarm3fgot"]
+[gd_scene load_steps=7 format=4 uid="uid://bwucuarm3fgot"]
 
-[ext_resource type="Script" uid="uid://g15n2tmkrynj" path="res://Fighters/fighter.gd" id="1_qq641"]
+[ext_resource type="Script" uid="uid://dbwoxdtj7kuuh" path="res://Scripts/Fighter.cs" id="1_3fy41"]
+[ext_resource type="Script" uid="uid://wx53jcww013y" path="res://Scripts/CircleDraw.cs" id="3_d0dho"]
 [ext_resource type="PackedScene" uid="uid://dssd6pmydriiv" path="res://Fighters/circle_draw.tscn" id="3_qq641"]
-[ext_resource type="Script" uid="uid://cfpo67wl4cux2" path="res://UI/health_label.gd" id="4_l3gly"]
+[ext_resource type="Script" uid="uid://bvq3scg837nyu" path="res://Scripts/HealthLabel.cs" id="4_tgs1i"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3ypa3"]
 radius = 64.0
@@ -17,13 +18,14 @@ stereo = true
 scale = Vector2(0.9, 0.9)
 collision_layer = 2
 collision_mask = 3
-script = ExtResource("1_qq641")
+script = ExtResource("1_3fy41")
 metadata/_edit_group_ = true
 
 [node name="BallShape" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_3ypa3")
 
 [node name="CircleDraw" parent="." instance=ExtResource("3_qq641")]
+script = ExtResource("3_d0dho")
 
 [node name="HealthLabel" type="Label" parent="."]
 anchors_preset = 8
@@ -43,7 +45,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 60
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("4_l3gly")
+script = ExtResource("4_tgs1i")
 
 [node name="DamagedSound" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamWAV_qq641")
